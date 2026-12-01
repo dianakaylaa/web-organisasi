@@ -1103,7 +1103,7 @@
                 </div>
             </a>
 
-            <!-- Pemisah Ruang Anggota vs Pengurus (Tanpa Emoji) -->
+            <!-- Pemisah Ruang Anggota vs Pengurus -->
             <div class="role-switcher" role="tablist">
                 <button type="button" class="role-btn active" id="tabAnggota" onclick="switchRole('anggota')">
                     Ruang Anggota
@@ -1273,7 +1273,7 @@
                 </section>
             </div>
 
-            <!-- Daftar Anggota yang Sudah Presensi (Untuk Pengurus hanya menampilkan tulisan "Pengurus") -->
+            <!-- Daftar Anggota yang Sudah Presensi -->
             <section class="feed-card">
                 <div class="feed-header">
                     <h2>Daftar Anggota yang Sudah Presensi</h2>
@@ -1424,7 +1424,7 @@
                     </section>
                 </div>
 
-                <!-- Tabel Rekap Lengkap (Menampilkan Pengurus + Divisi yang diisi) -->
+                <!-- Tabel Rekap Lengkap -->
                 <section class="panel-card">
                     <div class="archive-top">
                         <h2 style="font-family:'Fraunces', serif; font-size:1.5rem;">Rekapitulasi Presensi Lengkap</h2>
@@ -1659,75 +1659,7 @@
             document.getElementById('kpiIzinSakit').textContent = izinSakit;
         }
 
-        // Auto-Preview Simulasi jika dibuka langsung dari file lokal
-        (function localPreviewFallback() {
-            const statEl = document.getElementById('memberAgendaCount');
-            if (statEl && statEl.textContent.includes('{{')) {
-                document.querySelectorAll('.toast').forEach(el => el.remove());
-                statEl.textContent = '2';
-                document.getElementById('memberHadirCount').textContent = '3';
-                document.getElementById('kpiAgenda').textContent = '2';
-
-                document.getElementById('kegiatan_id').innerHTML = `
-                    <option value="1">Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi (Rabu, 9 Desember 2026)</option>
-                    <option value="2">Kumpul Rutin Bersama Alumni — Pembahasan AI &amp; Pematangan Projek Cross Major Innovation (Sabtu, 12 Desember 2026)</option>
-                `;
-
-                document.getElementById('memberAgendaList').innerHTML = `
-                    <article class="note-card">
-                        <h3>Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi</h3>
-                        <div class="note-meta">Rabu, 9 Desember 2026 &bull; NA 12 RPL</div>
-                        <p class="note-desc">Penyampaian materi dan wawasan teknologi dari perwakilan salah satu dari 9 jurusan di SMK Negeri 1 Cimahi.</p>
-                        <button type="button" class="quick-select-btn" onclick="selectAgenda('1')">Pilih Agenda Ini &rarr;</button>
-                    </article>
-                    <article class="note-card">
-                        <h3>Kumpul Rutin Bersama Alumni</h3>
-                        <div class="note-meta">Sabtu, 12 Desember 2026 &bull; Jabar Smart Classroom (JSC)</div>
-                        <p class="note-desc">Pembahasan mengenai Artificial Intelligence (AI) dan pematangan projek Cross Major Innovation bersama alumni.</p>
-                        <button type="button" class="quick-select-btn" onclick="selectAgenda('2')">Pilih Agenda Ini &rarr;</button>
-                    </article>
-                `;
-
-                // Tampilan di Ruang Anggota: Untuk pengurus cukup tertulis "Pengurus"
-                document.getElementById('memberWallList').innerHTML = `
-                    <div class="wall-item">
-                        <div class="wall-left"><div class="avatar-badge">D</div><div><strong style="display:block;font-size:0.92rem;">Diana Kayla Rachman</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin Bersama Alumni</span></div></div>
-                        <span class="tag-status tag-hadir">Hadir</span>
-                    </div>
-                    <div class="wall-item">
-                        <div class="wall-left"><div class="avatar-badge">A</div><div><strong style="display:block;font-size:0.92rem;">Aulia Sarifah Hambami</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin Bersama Alumni</span></div></div>
-                        <span class="tag-status tag-hadir">Hadir</span>
-                    </div>
-                    <div class="wall-item">
-                        <div class="wall-left"><div class="avatar-badge">T</div><div><strong style="display:block;font-size:0.92rem;">Tiara Zafira Putri</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin — Materi 9 Jurusan</span></div></div>
-                        <span class="tag-status tag-izin">Izin</span>
-                    </div>
-                `;
-
-                // Tampilan di Ruang Pengurus: Tertulis lengkap Pengurus + Divisi
-                document.getElementById('rekapBody').innerHTML = `
-                    <tr data-status="Hadir">
-                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">D</div><strong>Diana Kayla Rachman</strong></div></td>
-                        <td>Pengurus - Sekretaris</td>
-                        <td>Kumpul Rutin Bersama Alumni</td>
-                        <td><span class="tag-status tag-hadir">Hadir</span></td>
-                    </tr>
-                    <tr data-status="Hadir">
-                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">A</div><strong>Aulia Sarifah Hambami</strong></div></td>
-                        <td>Pengurus - Ketua Umum</td>
-                        <td>Kumpul Rutin Bersama Alumni</td>
-                        <td><span class="tag-status tag-hadir">Hadir</span></td>
-                    </tr>
-                    <tr data-status="Izin">
-                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">T</div><strong>Tiara Zafira Putri</strong></div></td>
-                        <td>Pengurus - Bendahara</td>
-                        <td>Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi</td>
-                        <td><span class="tag-status tag-izin">Izin</span></td>
-                    </tr>
-                `;
-            }
-            updateAdminKPIs();
-        })();
+        updateAdminKPIs();
     </script>
 </body>
 </html>
