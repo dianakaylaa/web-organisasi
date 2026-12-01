@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FKTP Bandung — Portal Anggota &amp; Dashboard Pengurus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #C4DAE8;
+            --blue-mid: #A3C4DA;
+            --blue-tint: #ECF4F9;
+            --butter: #FEEFB8;
+            --butter-cream: #FFFDF6;
+            --choco: #432F2E;
+            --choco-soft: #6E5553;
+            --white: #FFFFFF;
+            --rose-soft: #F6D6D4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            color: var(--choco);
+            background-color: var(--butter-cream);
+            background-image:
+                radial-gradient(rgba(67, 47, 46, 0.08) 1.2px, transparent 1.2px),
+                linear-gradient(90deg, rgba(196, 218, 232, 0.16) 50%, transparent 50%),
+                linear-gradient(rgba(196, 218, 232, 0.16) 50%, transparent 50%);
+            background-size: 22px 22px, 52px 52px, 52px 52px;
+            min-height: 100vh;
+            padding-bottom: 72px;
+        }
+
+        /* Top Ticker Strip */
+        .marquee-strip {
+            background-color: var(--choco);
+            color: var(--butter);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 2px solid var(--choco);
+        }
+
+        .marquee-track {
+            display: inline-block;
+            animation: scrollText 32s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Floating Navigation + Role Switcher */
+        .nav-wrap {
+            position: sticky;
+            top: 12px;
+            z-index: 60;
+            max-width: 1120px;
+            margin: 16px auto 0;
+            padding: 0 16px;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--choco);
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 4px 4px 0px var(--choco);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--choco);
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--butter) 100%);
+            border: 1.5px solid var(--choco);
+            display: grid;
+            place-items: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 0.92rem;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            color: var(--choco-soft);
+            font-weight: 600;
+        }
+
+        /* Role Switcher Pill */
+        .role-switcher {
+            display: flex;
+            background-color: var(--butter-cream);
+            border: 1.5px solid var(--choco);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 4px;
+        }
+
+        .role-btn {
+            border: none;
+            background: transparent;
+            color: var(--choco);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .role-btn.active {
+            background-color: var(--choco);
+            color: var(--butter);
+        }
+
+        .live-clock {
+            display: none;
+            background-color: var(--butter);
+            border: 1.5px solid var(--choco);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            align-items: center;
+            gap: 7px;
+        }
+
+        @media (min-width: 780px) {
+            .live-clock { display: flex; }
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #2E7D32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.25);
+        }
+
+        /* Main Wrapper */
+        .wrapper {
+            max-width: 1120px;
+            margin: 24px auto 0;
+            padding: 0 16px;
+        }
+
+        /* Flash Toast */
+        .toast {
+            background-color: var(--butter);
+            border: 2px solid var(--choco);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 4px 4px 0px var(--choco);
+        }
+
+        /* View Container Toggle */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active-view {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= VIEW 1: PORTAL ANGGOTA ================= */
+        .hero-card {
+            position: relative;
+            background-color: var(--blue);
+            border: 2.5px solid var(--choco);
+            border-radius: 30px;
+            padding: 34px 26px;
+            box-shadow: 8px 8px 0px var(--choco);
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1.5px dashed rgba(67, 47, 46, 0.35);
+            border-radius: 22px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (min-width: 840px) {
+            .hero-grid {
+                grid-template-columns: 1.45fr 0.85fr;
+                padding: 8px 14px;
+            }
+        }
+
+        .hero-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .sticker-note {
+            display: inline-block;
+            background-color: var(--butter);
+            border: 1.5px solid var(--choco);
+            padding: 4px 14px;
+            border-radius: 8px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transform: rotate(-2deg);
+            box-shadow: 3px 3px 0px var(--choco);
+        }
+
+        .date-pill {
+            background-color: var(--white);
+            border: 1.5px solid var(--choco);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2.1rem;
+            line-height: 1.12;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 840px) {
+            .hero-title { font-size: 2.8rem; }
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 500;
+            background-color: var(--butter);
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--choco);
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            color: var(--choco);
+            max-width: 540px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cta-btn {
+            text-decoration: none;
+            padding: 11px 19px;
+            border-radius: 12px;
+            border: 1.5px solid var(--choco);
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.12s ease;
+        }
+
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        .cta-dark {
+            background-color: var(--choco);
+            color: var(--butter);
+            box-shadow: 3px 3px 0px var(--white);
+        }
+
+        .cta-light {
+            background-color: var(--white);
+            color: var(--choco);
+            box-shadow: 3px 3px 0px var(--choco);
+        }
+
+        /* Scrapbook Panel */
+        .scrap-panel {
+            position: relative;
+            background-color: var(--butter);
+            border: 2px solid var(--choco);
+            border-radius: 22px;
+            padding: 20px;
+            transform: rotate(1.3deg);
+            box-shadow: 6px 6px 0px var(--choco);
+        }
+
+        .spinning-seal {
+            position: absolute;
+            top: -22px;
+            right: -14px;
+            width: 66px;
+            height: 66px;
+            animation: spinSlow 20s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .scrap-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1.5px dashed var(--choco);
+        }
+
+        .metric-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric-tile {
+            background-color: var(--white);
+            border: 1.5px solid var(--choco);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .metric-tile strong {
+            display: block;
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .metric-tile span {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--choco-soft);
+        }
+
+        /* Member Workspace Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        @media (min-width: 860px) {
+            .bento-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+            }
+        }
+
+        /* Boarding Pass Card */
+        .ticket-card {
+            background-color: var(--white);
+            border: 2px solid var(--choco);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0px var(--choco);
+            overflow: hidden;
+        }
+
+        .ticket-top {
+            background-color: var(--choco);
+            color: var(--butter);
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ticket-top h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .ticket-code {
+            font-family: monospace;
+            background-color: rgba(254, 239, 184, 0.16);
+            border: 1px solid var(--butter);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        .ticket-body {
+            padding: 22px 24px 24px;
+        }
+
+        .perforation {
+            border-top: 2px dashed rgba(67, 47, 46, 0.25);
+            margin: 18px -24px;
+            position: relative;
+        }
+
+        .perforation::before,
+        .perforation::after {
+            content: "";
+            position: absolute;
+            top: -11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--butter-cream);
+            border: 2px solid var(--choco);
+        }
+
+        .perforation::before { left: -12px; }
+        .perforation::after { right: -12px; }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.81rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--choco);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--choco);
+            background-color: var(--butter-cream);
+            transition: all 0.15s ease;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px var(--blue);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .status-option input { display: none; }
+
+        .status-box {
+            border: 1.5px solid var(--choco);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            background-color: var(--butter-cream);
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: all 0.15s ease;
+        }
+
+        .status-option input:checked + .status-box {
+            background-color: var(--butter);
+            box-shadow: 3px 3px 0px var(--choco);
+            transform: translate(-1px, -1px);
+        }
+
+        .btn-row-submit {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--choco);
+            border-radius: 14px;
+            background-color: var(--blue);
+            color: var(--choco);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--choco);
+            transition: transform 0.12s ease;
+        }
+
+        .btn-main:hover { transform: translate(-2px, -2px); }
+
+        .btn-preview-pass {
+            padding: 14px 14px;
+            border: 2px solid var(--choco);
+            border-radius: 14px;
+            background-color: var(--butter);
+            color: var(--choco);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--choco);
+            white-space: nowrap;
+        }
+
+        /* Bulletin Board Card (Member Read-Only) */
+        .board-card {
+            background-color: var(--butter);
+            border: 2px solid var(--choco);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 6px 6px 0px var(--choco);
+        }
+
+        .board-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .board-head h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .pin-badge {
+            background-color: var(--white);
+            border: 1.5px solid var(--choco);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .agenda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .note-card {
+            position: relative;
+            background-color: var(--white);
+            border: 1.5px solid var(--choco);
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 3px 3px 0px var(--choco);
+        }
+
+        .note-card::after {
+            content: "";
+            position: absolute;
+            top: -7px;
+            right: 22px;
+            width: 48px;
+            height: 14px;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                var(--blue),
+                var(--blue) 4px,
+                var(--white) 4px,
+                var(--white) 8px
+            );
+            border: 1px solid rgba(67, 47, 46, 0.45);
+            transform: rotate(3deg);
+        }
+
+        .note-card h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .note-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-tint);
+            border: 1px solid var(--choco);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .note-desc {
+            font-size: 0.86rem;
+            color: var(--choco-soft);
+            margin-bottom: 10px;
+        }
+
+        .quick-select-btn {
+            background-color: var(--butter);
+            border: 1.5px solid var(--choco);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .quick-select-btn:hover { background-color: var(--blue); }
+
+        /* Member Public Live Feed */
+        .feed-card {
+            background-color: var(--white);
+            border: 2px solid var(--choco);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 6px 6px 0px var(--choco);
+            margin-bottom: 24px;
+        }
+
+        .feed-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .feed-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+        }
+
+        .member-wall {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 680px) {
+            .member-wall { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .wall-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--butter-cream);
+            border: 1.5px solid var(--choco);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .wall-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        /* ================= VIEW 2: DASHBOARD PENGURUS ================= */
+        .admin-lock-card {
+            max-width: 440px;
+            margin: 20px auto 32px;
+            background-color: var(--butter);
+            border: 2.5px solid var(--choco);
+            border-radius: 26px;
+            padding: 30px 26px;
+            text-align: center;
+            box-shadow: 7px 7px 0px var(--choco);
+        }
+
+        .admin-lock-card h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            margin: 10px 0 8px;
+        }
+
+        .admin-lock-card p {
+            font-size: 0.88rem;
+            color: var(--choco-soft);
+            margin-bottom: 18px;
+        }
+
+        .admin-header-bar {
+            background-color: var(--choco);
+            color: var(--butter);
+            border-radius: 24px;
+            padding: 24px 26px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 6px 6px 0px var(--blue);
+        }
+
+        .admin-header-bar h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.85rem;
+            font-weight: 500;
+        }
+
+        .admin-header-bar p {
+            font-size: 0.86rem;
+            opacity: 0.88;
+        }
+
+        .btn-logout-admin {
+            background-color: var(--butter);
+            color: var(--choco);
+            border: 1.5px solid var(--butter);
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* 4 Stat Cards for Pengurus */
+        .admin-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 760px) {
+            .admin-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .kpi-box {
+            background-color: var(--white);
+            border: 2px solid var(--choco);
+            border-radius: 18px;
+            padding: 18px 16px;
+            box-shadow: 4px 4px 0px var(--choco);
+        }
+
+        .kpi-box.blue { background-color: var(--blue); }
+        .kpi-box.butter { background-color: var(--butter); }
+
+        .kpi-box span {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--choco-soft);
+            margin-bottom: 6px;
+        }
+
+        .kpi-box strong {
+            font-family: 'Fraunces', serif;
+            font-size: 2.1rem;
+            line-height: 1;
+        }
+
+        /* Admin Workspace Split */
+        .admin-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 26px;
+        }
+
+        @media (min-width: 860px) {
+            .admin-split {
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .panel-card {
+            background-color: var(--white);
+            border: 2px solid var(--choco);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 6px 6px 0px var(--choco);
+        }
+
+        .panel-card.butter-bg { background-color: var(--butter); }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px dashed rgba(67, 47, 46, 0.25);
+        }
+
+        .panel-head h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.45rem;
+        }
+
+        .btn-dark {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--choco);
+            color: var(--butter);
+            border: 2px solid var(--choco);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--blue);
+        }
+
+        /* Pengurus Directory List */
+        .staff-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .staff-item {
+            background-color: var(--white);
+            border: 1.5px solid var(--choco);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .staff-role-pill {
+            background-color: var(--blue);
+            border: 1px solid var(--choco);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Archive Table (Pengurus) */
+        .archive-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .archive-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 8px 14px;
+            border: 1.5px solid var(--choco);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            background-color: var(--butter-cream);
+            min-width: 210px;
+        }
+
+        .btn-export {
+            padding: 8px 14px;
+            border: 1.5px solid var(--choco);
+            border-radius: 999px;
+            background-color: var(--butter);
+            color: var(--choco);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-export:hover { background-color: var(--blue); }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .f-pill {
+            padding: 5px 13px;
+            border: 1.5px solid var(--choco);
+            border-radius: 999px;
+            background-color: var(--butter-cream);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .f-pill.active {
+            background-color: var(--choco);
+            color: var(--butter);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1.5px solid var(--choco);
+            border-radius: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--blue);
+            padding: 13px 16px;
+            text-align: left;
+            font-weight: 800;
+            border-bottom: 1.5px solid var(--choco);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px 16px;
+            border-bottom: 1px solid rgba(67, 47, 46, 0.14);
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: var(--butter-cream); }
+
+        .avatar-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background-color: var(--butter);
+            border: 1.5px solid var(--choco);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .tag-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            border: 1.5px solid var(--choco);
+        }
+
+        .tag-hadir { background-color: var(--blue); }
+        .tag-izin { background-color: var(--butter); }
+        .tag-sakit { background-color: var(--rose-soft); }
+
+        /* Modal Pass */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(67, 47, 46, 0.55);
+            backdrop-filter: blur(4px);
+            place-items: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.show { display: grid; }
+
+        .id-pass-modal {
+            background-color: var(--butter);
+            border: 2.5px solid var(--choco);
+            border-radius: 24px;
+            max-width: 380px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 8px 8px 0px var(--choco);
+            text-align: center;
+        }
+
+        .id-pass-card {
+            background-color: var(--white);
+            border: 2px solid var(--choco);
+            border-radius: 18px;
+            padding: 18px;
+            margin: 14px 0;
+            text-align: left;
+        }
+
+        .id-pass-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.35rem;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--choco-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Running Strip -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            &bull; FORUM KANCAH TEKNOLOGI PEMBANGUNAN BANDUNG &bull; PLATFORM ANGGOTA &amp; RUANG KERJA PENGURUS &bull; SMK NEGERI 1 CIMAHI &bull; FORUM KANCAH TEKNOLOGI PEMBANGUNAN BANDUNG &bull; PLATFORM ANGGOTA &amp; RUANG KERJA PENGURUS &bull; SMK NEGERI 1 CIMAHI &nbsp;
+        </div>
+    </div>
+
+    <!-- Floating Navigation with Role Switcher -->
+    <div class="nav-wrap">
+        <nav class="navbar">
+            <a href="#" class="brand" onclick="switchRole('anggota')">
+                <div class="brand-emblem">FK</div>
+                <div class="brand-text">
+                    <strong>FKTP Bandung</strong>
+                    <span>Platform Informasi Organisasi</span>
+                </div>
+            </a>
+
+            <!-- Pemisah Ruang Anggota vs Pengurus (Tanpa Emoji) -->
+            <div class="role-switcher" role="tablist">
+                <button type="button" class="role-btn active" id="tabAnggota" onclick="switchRole('anggota')">
+                    Ruang Anggota
+                </button>
+                <button type="button" class="role-btn" id="tabPengurus" onclick="switchRole('pengurus')">
+                    Ruang Pengurus
+                </button>
+            </div>
+
+            <div class="live-clock">
+                <span class="pulse"></span>
+                <span id="clockText">Online</span>
+            </div>
+        </nav>
+    </div>
+
+    <main class="wrapper">
+        <!-- Flash Notification -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="toast">
+                        <span>[Info]</span>
+                        <span>{{ msg }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- =========================================================
+             BAGIAN 1: RUANG ANGGOTA (TAMPILAN PUBLIK / ANGGOTA)
+             ========================================================= -->
+        <div id="viewAnggota" class="view-section active-view">
+            <!-- Hero Banner -->
+            <section class="hero-card">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-badges-row">
+                            <span class="sticker-note">Platform Resmi FKTP Bandung</span>
+                            <span class="date-pill" id="todayDate">Bandung, 2026</span>
+                        </div>
+                        <h1 class="hero-title">Forum Kancah <em>Teknologi</em> Pembangunan Bandung</h1>
+                        <p class="hero-sub">Selamat datang di Platform Informasi FKTP Bandung. Isi presensi kehadiran kegiatan dan cek jadwal agenda terbaru.</p>
+                        <div class="hero-cta-group">
+                            <a href="#presensiAnggota" class="cta-btn cta-dark">Isi Presensi Sekarang &rarr;</a>
+                            <a href="#agendaAnggota" class="cta-btn cta-light">Cek Jadwal Kegiatan</a>
+                        </div>
+                    </div>
+
+                    <div class="scrap-panel">
+                        <svg class="spinning-seal" viewBox="0 0 100 100" aria-hidden="true">
+                            <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#432F2E" stroke-width="3"/>
+                            <defs>
+                                <path id="circlePath" d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"/>
+                            </defs>
+                            <text fill="#432F2E" font-size="9.5" font-weight="800" letter-spacing="2">
+                                <textPath href="#circlePath">FKTP BANDUNG &bull; EST 2026 &bull;</textPath>
+                            </text>
+                            <circle cx="50" cy="50" r="6" fill="#432F2E"/>
+                        </svg>
+
+                        <div class="scrap-panel-header">
+                            <span>Info Hari Ini</span>
+                            <span>Aktif</span>
+                        </div>
+                        <div class="metric-pair">
+                            <div class="metric-tile">
+                                <strong id="memberAgendaCount">{{ kegiatan|length }}</strong>
+                                <span>Agenda</span>
+                            </div>
+                            <div class="metric-tile">
+                                <strong id="memberHadirCount">{{ presensi|length }}</strong>
+                                <span>Sudah Absen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Form Presensi & Papan Agenda -->
+            <div class="bento-grid">
+                <!-- Kartu Presensi Anggota -->
+                <section class="ticket-card" id="presensiAnggota">
+                    <div class="ticket-top">
+                        <h2>Kartu Presensi</h2>
+                        <span class="ticket-code">MEMBER-PASS</span>
+                    </div>
+                    <div class="ticket-body">
+                        <form action="/absen" method="POST" onsubmit="syncDivisiBeforeSubmit()">
+                            <div class="field">
+                                <label for="nama">Nama Lengkap</label>
+                                <input type="text" id="nama" name="nama" placeholder="Ketik nama lengkap kamu..." required>
+                            </div>
+
+                            <div class="field">
+                                <label for="statusKeanggotaan">Keanggotaan</label>
+                                <select id="statusKeanggotaan" onchange="togglePengurusDivisi()" required>
+                                    <option value="Anggota">Anggota</option>
+                                    <option value="Pengurus">Pengurus</option>
+                                </select>
+                                <!-- Muncul otomatis hanya jika memilih Pengurus -->
+                                <div id="pengurusDivisiWrap" style="display:none; margin-top:10px;">
+                                    <label for="inputDivisiPengurus">Divisi / Jabatan Pengurus</label>
+                                    <input type="text" id="inputDivisiPengurus" placeholder="Ketik divisi kamu (contoh: Sekretaris, Bendahara, Divisi Pendidikan)...">
+                                </div>
+                                <input type="hidden" id="divisiFinal" name="divisi" value="Anggota">
+                            </div>
+
+                            <div class="field">
+                                <label for="kegiatan_id">Pilih Agenda Kegiatan</label>
+                                <select id="kegiatan_id" name="kegiatan_id" required>
+                                    {% for item in kegiatan %}
+                                        <option value="{{ item.id }}">{{ item.judul }} ({{ item.tanggal }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="perforation"></div>
+
+                            <div class="field">
+                                <label>Keterangan Kehadiran</label>
+                                <div class="status-grid">
+                                    <label class="status-option">
+                                        <input type="radio" name="status" value="Hadir" checked>
+                                        <div class="status-box">Hadir</div>
+                                    </label>
+                                    <label class="status-option">
+                                        <input type="radio" name="status" value="Izin">
+                                        <div class="status-box">Izin</div>
+                                    </label>
+                                    <label class="status-option">
+                                        <input type="radio" name="status" value="Sakit">
+                                        <div class="status-box">Sakit</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="btn-row-submit">
+                                <button type="submit" class="btn-main">Kirim Kehadiran &rarr;</button>
+                                <button type="button" class="btn-preview-pass" onclick="openPassPreview()">Cek Kartu</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Papan Agenda Kegiatan -->
+                <section class="board-card" id="agendaAnggota">
+                    <div class="board-head">
+                        <h2>Papan Agenda</h2>
+                        <span class="pin-badge">Jadwal Resmi</span>
+                    </div>
+
+                    <div class="agenda-list" id="memberAgendaList">
+                        {% for item in kegiatan %}
+                            <article class="note-card">
+                                <h3>{{ item.judul }}</h3>
+                                <div class="note-meta">{{ item.tanggal }} &bull; {{ item.lokasi }}</div>
+                                {% if item.deskripsi %}
+                                    <p class="note-desc">{{ item.deskripsi }}</p>
+                                {% endif %}
+                                <button type="button" class="quick-select-btn" onclick="selectAgenda('{{ item.id }}')">
+                                    Pilih Agenda Ini &rarr;
+                                </button>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            <!-- Daftar Anggota yang Sudah Presensi (Untuk Pengurus hanya menampilkan tulisan "Pengurus") -->
+            <section class="feed-card">
+                <div class="feed-header">
+                    <h2>Daftar Anggota yang Sudah Presensi</h2>
+                    <span class="pin-badge" style="background-color: var(--blue);">Real-Time Wall</span>
+                </div>
+                <div class="member-wall" id="memberWallList">
+                    {% for row in presensi %}
+                        <div class="wall-item">
+                            <div class="wall-left">
+                                <div class="avatar-badge">{{ row.nama[0]|upper }}</div>
+                                <div>
+                                    <strong style="display:block; font-size:0.92rem;">{{ row.nama }}</strong>
+                                    <span style="font-size:0.77rem; color:#6E5553;">
+                                        {% if row.divisi.startswith('Pengurus') %}Pengurus{% else %}{{ row.divisi }}{% endif %} &bull; {{ row.nama_kegiatan }}
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="tag-status tag-{{ row.status|lower }}">{{ row.status }}</span>
+                        </div>
+                    {% else %}
+                        <p style="color:#6E5553; font-size:0.9rem;">Belum ada anggota yang mengisi presensi hari ini.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             BAGIAN 2: RUANG PENGURUS (PANEL ADMIN & REKAP LAPORAN)
+             ========================================================= -->
+        <div id="viewPengurus" class="view-section">
+            <!-- Gerbang PIN Pengurus -->
+            <div id="adminLockBox" class="admin-lock-card">
+                <span class="sticker-note">Area Terbatas Pengurus</span>
+                <h2>Verifikasi Pengurus FKTP</h2>
+                <p>Masukkan PIN Pengurus untuk mengelola jadwal agenda kegiatan dan mengunduh rekap kehadiran anggota.</p>
+                <div class="field" style="text-align:left;">
+                    <label for="adminPinInput">PIN Akses Pengurus</label>
+                    <input type="password" id="adminPinInput" placeholder="Masukkan PIN (Default: fktp2026)" onkeyup="if(event.key==='Enter') unlockAdmin()">
+                </div>
+                <p id="pinErrorMsg" style="color:#B71C1C; font-size:0.8rem; font-weight:700; display:none; margin-bottom:10px;">
+                    PIN salah! Gunakan PIN default: fktp2026
+                </p>
+                <button type="button" class="btn-main" onclick="unlockAdmin()">Masuk ke Ruang Pengurus &rarr;</button>
+            </div>
+
+            <!-- Konten Utama Dashboard Pengurus -->
+            <div id="adminDashboardContent" style="display:none;">
+                <div class="admin-header-bar">
+                    <div>
+                        <h1>Dashboard Pengurus FKTP Bandung</h1>
+                        <p>Manajemen Agenda Kegiatan, Direktori BPH, dan Rekapitulasi Presensi MySQL</p>
+                    </div>
+                    <button type="button" class="btn-logout-admin" onclick="lockAdmin()">Kunci Ruang Pengurus</button>
+                </div>
+
+                <!-- 4 KPI Statistik Pengurus -->
+                <div class="admin-kpi-grid">
+                    <div class="kpi-box blue">
+                        <span>Total Presensi</span>
+                        <strong id="kpiTotal">{{ presensi|length }}</strong>
+                    </div>
+                    <div class="kpi-box">
+                        <span>Total Hadir</span>
+                        <strong id="kpiHadir">0</strong>
+                    </div>
+                    <div class="kpi-box butter">
+                        <span>Izin / Sakit</span>
+                        <strong id="kpiIzinSakit">0</strong>
+                    </div>
+                    <div class="kpi-box">
+                        <span>Agenda Aktif</span>
+                        <strong id="kpiAgenda">{{ kegiatan|length }}</strong>
+                    </div>
+                </div>
+
+                <!-- Split Form Tambah Agenda & Struktur Pengurus -->
+                <div class="admin-split">
+                    <!-- Form Tambah Jadwal Baru -->
+                    <section class="panel-card butter-bg">
+                        <div class="panel-head">
+                            <h2>Publikasi Jadwal Baru</h2>
+                            <span class="pin-badge">Admin Action</span>
+                        </div>
+                        <form action="/kegiatan" method="POST">
+                            <div class="field">
+                                <label>Judul Kegiatan</label>
+                                <input type="text" name="judul" placeholder="Contoh: Kumpul Rutin Mingguan" required>
+                            </div>
+                            <div class="field">
+                                <label>Hari, Tanggal &amp; Waktu</label>
+                                <input type="text" name="tanggal" placeholder="Contoh: Rabu, 9 Desember 2026" required>
+                            </div>
+                            <div class="field">
+                                <label>Tempat / Lokasi</label>
+                                <input type="text" name="lokasi" placeholder="Contoh: NA 12 RPL / Jabar Smart Classroom (JSC)" required>
+                            </div>
+                            <div class="field">
+                                <label>Deskripsi / Catatan Agenda</label>
+                                <textarea name="deskripsi" rows="2" placeholder="Ringkasan materi atau agenda kegiatan..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-dark">+ Terbitkan ke Portal Anggota</button>
+                        </form>
+                    </section>
+
+                    <!-- Direktori Badan Pengurus Harian -->
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Struktur Pengurus Inti</h2>
+                            <span class="pin-badge" style="background-color:var(--blue);">Periode 2026/2027</span>
+                        </div>
+                        <div class="staff-list">
+                            <div class="staff-item">
+                                <div>
+                                    <strong style="display:block; font-size:0.93rem;">Aulia Sarifah Hambami</strong>
+                                    <span style="font-size:0.78rem; color:#6E5553;">Koordinator Utama Organisasi</span>
+                                </div>
+                                <span class="staff-role-pill">Ketua Umum</span>
+                            </div>
+                            <div class="staff-item">
+                                <div>
+                                    <strong style="display:block; font-size:0.93rem;">Muhammad Raihan Nugraha</strong>
+                                    <span style="font-size:0.78rem; color:#6E5553;">Koordinator Internal &amp; Kegiatan</span>
+                                </div>
+                                <span class="staff-role-pill">Wakil Ketua</span>
+                            </div>
+                            <div class="staff-item">
+                                <div>
+                                    <strong style="display:block; font-size:0.93rem;">Diana Kayla Rachman</strong>
+                                    <span style="font-size:0.78rem; color:#6E5553;">Administrasi, Surat &amp; Presensi</span>
+                                </div>
+                                <span class="staff-role-pill">Sekretaris</span>
+                            </div>
+                            <div class="staff-item">
+                                <div>
+                                    <strong style="display:block; font-size:0.93rem;">Tiara Zafira Putri</strong>
+                                    <span style="font-size:0.78rem; color:#6E5553;">Pengelolaan Keuangan Organisasi</span>
+                                </div>
+                                <span class="staff-role-pill">Bendahara</span>
+                            </div>
+                            <div class="staff-item">
+                                <div>
+                                    <strong style="display:block; font-size:0.93rem;">Raffa Zayidan Nizar Rayyan</strong>
+                                    <span style="font-size:0.78rem; color:#6E5553;">Pengembangan Materi &amp; Pelatihan</span>
+                                </div>
+                                <span class="staff-role-pill">Divisi Pendidikan</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Tabel Rekap Lengkap (Menampilkan Pengurus + Divisi yang diisi) -->
+                <section class="panel-card">
+                    <div class="archive-top">
+                        <h2 style="font-family:'Fraunces', serif; font-size:1.5rem;">Rekapitulasi Presensi Lengkap</h2>
+                        <div class="archive-controls">
+                            <input type="text" class="search-box" id="searchInput" placeholder="Cari nama, divisi, kegiatan..." onkeyup="applyFilters()">
+                            <button type="button" class="btn-export" onclick="exportCSV()">Unduh Laporan (.CSV)</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-pills">
+                        <button type="button" class="f-pill active" onclick="setStatusFilter('ALL', this)">Semua</button>
+                        <button type="button" class="f-pill" onclick="setStatusFilter('Hadir', this)">Hadir</button>
+                        <button type="button" class="f-pill" onclick="setStatusFilter('Izin', this)">Izin</button>
+                        <button type="button" class="f-pill" onclick="setStatusFilter('Sakit', this)">Sakit</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="rekapTable">
+                            <thead>
+                                <tr>
+                                    <th>Nama Lengkap</th>
+                                    <th>Keanggotaan &amp; Divisi</th>
+                                    <th>Agenda Kegiatan</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekapBody">
+                                {% for row in presensi %}
+                                <tr data-status="{{ row.status }}">
+                                    <td>
+                                        <div style="display:flex; align-items:center; gap:10px;">
+                                            <div class="avatar-badge">{{ row.nama[0]|upper }}</div>
+                                            <strong>{{ row.nama }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>{{ row.divisi }}</td>
+                                    <td>{{ row.nama_kegiatan }}</td>
+                                    <td>
+                                        <span class="tag-status tag-{{ row.status|lower }}">{{ row.status }}</span>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 24px; color: #6E5553;">
+                                        Belum ada data presensi tercatat di database.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 Forum Kancah Teknologi Pembangunan Bandung &bull; SMK Negeri 1 Cimahi
+        </footer>
+    </main>
+
+    <!-- Modal Digital Member Pass -->
+    <div class="modal-backdrop" id="passModal" onclick="if(event.target===this) closePassPreview()">
+        <div class="id-pass-modal">
+            <span class="sticker-note">Digital Member Pass</span>
+            <div class="id-pass-card">
+                <p style="font-size:0.74rem; font-weight:800; color:#6E5553; text-transform:uppercase;">FKTP Bandung</p>
+                <h3 id="modalNama">Nama Lengkap</h3>
+                <p id="modalDivisi" style="font-size:0.85rem; font-weight:700; margin-bottom:10px;">Anggota</p>
+                <div style="border-top:1.5px dashed #432F2E; padding-top:8px; font-size:0.8rem;">
+                    <strong>Agenda:</strong> <span id="modalAgenda">-</span><br>
+                    <strong>Status:</strong> <span id="modalStatus">Hadir</span>
+                </div>
+            </div>
+            <button type="button" class="btn-dark" onclick="closePassPreview()">Tutup Kartu</button>
+        </div>
+    </div>
+
+    <script>
+        // Jam & Tanggal Real-Time
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('clockText').textContent =
+                now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+            document.getElementById('todayDate').textContent =
+                now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 15000);
+
+        // Perpindahan Ruang Anggota <-> Ruang Pengurus
+        function switchRole(role) {
+            const viewAnggota = document.getElementById('viewAnggota');
+            const viewPengurus = document.getElementById('viewPengurus');
+            const tabAnggota = document.getElementById('tabAnggota');
+            const tabPengurus = document.getElementById('tabPengurus');
+
+            if (role === 'pengurus') {
+                viewAnggota.classList.remove('active-view');
+                viewPengurus.classList.add('active-view');
+                tabAnggota.classList.remove('active');
+                tabPengurus.classList.add('active');
+                if (sessionStorage.getItem('fktp_admin_unlocked') === 'true') {
+                    showAdminPanel();
+                }
+            } else {
+                viewPengurus.classList.remove('active-view');
+                viewAnggota.classList.add('active-view');
+                tabPengurus.classList.remove('active');
+                tabAnggota.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Verifikasi PIN Pengurus
+        function unlockAdmin() {
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === 'fktp2026') {
+                sessionStorage.setItem('fktp_admin_unlocked', 'true');
+                document.getElementById('pinErrorMsg').style.display = 'none';
+                showAdminPanel();
+            } else {
+                document.getElementById('pinErrorMsg').style.display = 'block';
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminLockBox').style.display = 'none';
+            document.getElementById('adminDashboardContent').style.display = 'block';
+        }
+
+        function lockAdmin() {
+            sessionStorage.removeItem('fktp_admin_unlocked');
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminDashboardContent').style.display = 'none';
+            document.getElementById('adminLockBox').style.display = 'block';
+        }
+
+        // Dropdown Keanggotaan: Anggota vs Pengurus (Ketik Divisi Sendiri)
+        function togglePengurusDivisi() {
+            const status = document.getElementById('statusKeanggotaan').value;
+            const wrap = document.getElementById('pengurusDivisiWrap');
+            const inputDiv = document.getElementById('inputDivisiPengurus');
+            if (status === 'Pengurus') {
+                wrap.style.display = 'block';
+                inputDiv.required = true;
+                inputDiv.focus();
+            } else {
+                wrap.style.display = 'none';
+                inputDiv.required = false;
+            }
+        }
+
+        function syncDivisiBeforeSubmit() {
+            const status = document.getElementById('statusKeanggotaan').value;
+            const inputDiv = document.getElementById('inputDivisiPengurus').value.trim();
+            const finalInput = document.getElementById('divisiFinal');
+            if (status === 'Pengurus') {
+                finalInput.value = inputDiv !== '' ? 'Pengurus - ' + inputDiv : 'Pengurus';
+            } else {
+                finalInput.value = 'Anggota';
+            }
+        }
+
+        function selectAgenda(id) {
+            document.getElementById('kegiatan_id').value = id;
+            document.getElementById('presensiAnggota').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('nama').focus();
+        }
+
+        // Modal Preview Digital Pass
+        function openPassPreview() {
+            syncDivisiBeforeSubmit();
+            const nama = document.getElementById('nama').value.trim() || 'Nama Lengkap';
+            const divisi = document.getElementById('divisiFinal').value;
+            const selAgenda = document.getElementById('kegiatan_id');
+            const agendaText = selAgenda.options[selAgenda.selectedIndex]?.text || '-';
+            const status = document.querySelector('input[name="status"]:checked')?.value || 'Hadir';
+
+            document.getElementById('modalNama').textContent = nama;
+            document.getElementById('modalDivisi').textContent = divisi;
+            document.getElementById('modalAgenda').textContent = agendaText;
+            document.getElementById('modalStatus').textContent = status;
+            document.getElementById('passModal').classList.add('show');
+        }
+
+        function closePassPreview() {
+            document.getElementById('passModal').classList.remove('show');
+        }
+
+        // Filter & Export Tabel Pengurus
+        let activeStatus = 'ALL';
+        function setStatusFilter(status, btn) {
+            activeStatus = status;
+            document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#rekapBody tr');
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status') || '';
+                const matchText = row.textContent.toLowerCase().includes(q);
+                const matchStatus = (activeStatus === 'ALL') || (rowStatus === activeStatus);
+                row.style.display = (matchText && matchStatus) ? '' : 'none';
+            });
+        }
+
+        function exportCSV() {
+            const rows = Array.from(document.querySelectorAll('#rekapTable tr'))
+                .filter(r => r.style.display !== 'none');
+            const csv = rows.map(row =>
+                Array.from(row.querySelectorAll('th, td'))
+                    .map(cell => `"${cell.innerText.replace(/\n/g, ' ').trim()}"`)
+                    .join(',')
+            ).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'laporan-presensi-fktp-bandung.csv';
+            link.click();
+        }
+
+        function updateAdminKPIs() {
+            const rows = Array.from(document.querySelectorAll('#rekapBody tr[data-status]'));
+            const hadir = rows.filter(r => r.getAttribute('data-status') === 'Hadir').length;
+            const izinSakit = rows.filter(r => r.getAttribute('data-status') !== 'Hadir').length;
+            document.getElementById('kpiTotal').textContent = rows.length;
+            document.getElementById('kpiHadir').textContent = hadir;
+            document.getElementById('kpiIzinSakit').textContent = izinSakit;
+        }
+
+        // Auto-Preview Simulasi jika dibuka langsung dari file lokal
+        (function localPreviewFallback() {
+            const statEl = document.getElementById('memberAgendaCount');
+            if (statEl && statEl.textContent.includes('{{')) {
+                document.querySelectorAll('.toast').forEach(el => el.remove());
+                statEl.textContent = '2';
+                document.getElementById('memberHadirCount').textContent = '3';
+                document.getElementById('kpiAgenda').textContent = '2';
+
+                document.getElementById('kegiatan_id').innerHTML = `
+                    <option value="1">Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi (Rabu, 9 Desember 2026)</option>
+                    <option value="2">Kumpul Rutin Bersama Alumni — Pembahasan AI &amp; Pematangan Projek Cross Major Innovation (Sabtu, 12 Desember 2026)</option>
+                `;
+
+                document.getElementById('memberAgendaList').innerHTML = `
+                    <article class="note-card">
+                        <h3>Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi</h3>
+                        <div class="note-meta">Rabu, 9 Desember 2026 &bull; NA 12 RPL</div>
+                        <p class="note-desc">Penyampaian materi dan wawasan teknologi dari perwakilan salah satu dari 9 jurusan di SMK Negeri 1 Cimahi.</p>
+                        <button type="button" class="quick-select-btn" onclick="selectAgenda('1')">Pilih Agenda Ini &rarr;</button>
+                    </article>
+                    <article class="note-card">
+                        <h3>Kumpul Rutin Bersama Alumni</h3>
+                        <div class="note-meta">Sabtu, 12 Desember 2026 &bull; Jabar Smart Classroom (JSC)</div>
+                        <p class="note-desc">Pembahasan mengenai Artificial Intelligence (AI) dan pematangan projek Cross Major Innovation bersama alumni.</p>
+                        <button type="button" class="quick-select-btn" onclick="selectAgenda('2')">Pilih Agenda Ini &rarr;</button>
+                    </article>
+                `;
+
+                // Tampilan di Ruang Anggota: Untuk pengurus cukup tertulis "Pengurus"
+                document.getElementById('memberWallList').innerHTML = `
+                    <div class="wall-item">
+                        <div class="wall-left"><div class="avatar-badge">D</div><div><strong style="display:block;font-size:0.92rem;">Diana Kayla Rachman</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin Bersama Alumni</span></div></div>
+                        <span class="tag-status tag-hadir">Hadir</span>
+                    </div>
+                    <div class="wall-item">
+                        <div class="wall-left"><div class="avatar-badge">A</div><div><strong style="display:block;font-size:0.92rem;">Aulia Sarifah Hambami</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin Bersama Alumni</span></div></div>
+                        <span class="tag-status tag-hadir">Hadir</span>
+                    </div>
+                    <div class="wall-item">
+                        <div class="wall-left"><div class="avatar-badge">T</div><div><strong style="display:block;font-size:0.92rem;">Tiara Zafira Putri</strong><span style="font-size:0.77rem;color:#6E5553;">Pengurus &bull; Kumpul Rutin — Materi 9 Jurusan</span></div></div>
+                        <span class="tag-status tag-izin">Izin</span>
+                    </div>
+                `;
+
+                // Tampilan di Ruang Pengurus: Tertulis lengkap Pengurus + Divisi
+                document.getElementById('rekapBody').innerHTML = `
+                    <tr data-status="Hadir">
+                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">D</div><strong>Diana Kayla Rachman</strong></div></td>
+                        <td>Pengurus - Sekretaris</td>
+                        <td>Kumpul Rutin Bersama Alumni</td>
+                        <td><span class="tag-status tag-hadir">Hadir</span></td>
+                    </tr>
+                    <tr data-status="Hadir">
+                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">A</div><strong>Aulia Sarifah Hambami</strong></div></td>
+                        <td>Pengurus - Ketua Umum</td>
+                        <td>Kumpul Rutin Bersama Alumni</td>
+                        <td><span class="tag-status tag-hadir">Hadir</span></td>
+                    </tr>
+                    <tr data-status="Izin">
+                        <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-badge">T</div><strong>Tiara Zafira Putri</strong></div></td>
+                        <td>Pengurus - Bendahara</td>
+                        <td>Kumpul Rutin — Materi Salah Satu dari 9 Jurusan SMKN 1 Cimahi</td>
+                        <td><span class="tag-status tag-izin">Izin</span></td>
+                    </tr>
+                `;
+            }
+            updateAdminKPIs();
+        })();
+    </script>
+</body>
+</html>
